@@ -87,13 +87,13 @@
           <div class="about__bio reveal">
             <p>
               I'm a Computer Science undergrad at NIT Hamirpur (class of 2028). I like building
-              tools that are fast, well-tested, and easy to use, from a browser-only synthetic data engine
-              to the frontend of a drug-discovery research prototype.
+              tools that are fast, well-tested, and easy to use, from a synthetic data engine with a chaos-testing
+              API mocker to an AI back office for PayPal sellers and the frontend of a drug-discovery research prototype.
             </p>
             <p>
               Outside class I contribute to open source, with merged PRs at <em>Vercel Labs</em> and
-              <em>Compass Calendar</em>. I also solve problems on LeetCode and build at hackathons. Most recently,
-              my team won Best All-Girls Team at HackSecure 2026.
+              <em>Compass Calendar</em>. I also solve problems on LeetCode (contest rating 1612) and build at hackathons.
+              My team won Best All-Girls Team at HackSecure 2026, and I was a national semi-finalist at Flipkart GRiD 2026.
             </p>
             <a href="assets/resume.pdf" class="link-arrow" target="_blank" rel="noopener">View my resume <span>↗</span></a>
           </div>
@@ -102,19 +102,25 @@
             <div class="skills__group reveal" style="--d: .05s">
               <h3>Languages</h3>
               <ul class="chips">
-                <li>TypeScript</li><li>JavaScript</li><li>C++</li><li>Python</li>
+                <li>TypeScript</li><li>JavaScript</li><li>Python</li><li>C++</li><li>Go</li>
               </ul>
             </div>
             <div class="skills__group reveal" style="--d: .15s">
-              <h3>Web &amp; AI</h3>
+              <h3>Backend &amp; Web</h3>
               <ul class="chips">
-                <li>React</li><li>Vite</li><li>Zustand</li><li>AG Grid</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>JWT</li><li>Gemini API</li><li>PayPal APIs</li><li>HTML/CSS</li>
+                <li>Node.js</li><li>Express.js</li><li>React</li><li>Zustand</li><li>AG Grid</li><li>REST APIs</li><li>Gemini API</li><li>PayPal APIs</li>
               </ul>
             </div>
             <div class="skills__group reveal" style="--d: .25s">
-              <h3>Databases &amp; Tools</h3>
+              <h3>Databases &amp; Testing</h3>
               <ul class="chips">
-                <li>SQLite</li><li>MongoDB</li><li>Prisma</li><li>Git</li><li>GitHub Actions</li><li>Vercel</li><li>Render</li><li>Vitest</li><li>Postman</li>
+                <li>SQLite</li><li>MongoDB</li><li>Prisma</li><li>Vitest</li><li>Postman</li>
+              </ul>
+            </div>
+            <div class="skills__group reveal" style="--d: .35s">
+              <h3>DevOps &amp; Tools</h3>
+              <ul class="chips">
+                <li>Git</li><li>GitHub Actions (CI/CD)</li><li>Vercel</li><li>Render</li>
               </ul>
             </div>
           </div>
@@ -123,11 +129,11 @@
         <!-- Numbers count up when they scroll into view -->
         <ul class="stats">
           <li class="reveal">
-            <strong><span data-count="350">350</span>+</strong>
+            <strong><span data-count="360">360</span>+</strong>
             <a href="https://leetcode.com/u/jaryalarshita/" target="_blank" rel="noopener">LeetCode problems ↗</a>
           </li>
           <li class="reveal" style="--d: .1s">
-            <strong data-count="4">4</strong>
+            <strong data-count="5">5</strong>
             <span>merged open-source PRs</span>
           </li>
           <li class="reveal" style="--d: .2s">
@@ -163,18 +169,18 @@
             <div class="card__body">
               <div>
                 <h3>Synq</h3>
-                <p class="card__sub">Serverless synthetic data engine &amp; API mocker</p>
+                <p class="card__sub">Synthetic data engine &amp; API mocker</p>
                 <p>
-                  Generates relational data from your own schemas. A topological sort of foreign-key
-                  dependencies keeps referential integrity (and names any cycles). It also includes a browser-only
-                  mock REST API with a chaos layer that injects latency and 500/429/404 errors, plus a live
-                  observability dashboard drawn in hand-written SVG.
+                  A mock REST API with a chaos layer that injects latency and 500/429/404 faults <em>before</em>
+                  routing, so failures never mutate state, plus a live monitoring dashboard (throughput, latency
+                  histogram, p95). Its relational data generator topologically sorts foreign-key dependencies to
+                  guarantee referential integrity and detect cycles.
                 </p>
                 <ul class="tags"><li>TypeScript</li><li>React</li><li>Zustand</li><li>Vitest</li><li>GitHub Actions</li><li>Vercel</li></ul>
               </div>
               <ul class="card__metrics">
                 <li><strong>601 → ~200 kB</strong><span>initial bundle, via lazy loading</span></li>
-                <li><strong>239</strong><span>deterministic tests in CI</span></li>
+                <li><strong>239</strong><span>deterministic tests (seeded, injectable RNG) in GitHub Actions CI</span></li>
                 <li><strong>TS · SQL · CSV · JSON</strong><span>exported from one schema graph</span></li>
               </ul>
             </div>
@@ -193,16 +199,17 @@
                 <h3>Tend</h3>
                 <p class="card__sub">AI back office for small PayPal sellers. You approve, Tend acts.</p>
                 <p>
-                  Tend pulls overdue invoices, refund requests, disputes and low stock from PayPal into one
-                  AG Grid approval queue. Gemini proposes an action for each item, and the owner approves, edits,
-                  or types plain-English commands that turn into Grid API calls with undo. Only approved rows run,
-                  and the server re-prices every plan from fresh PayPal data first.
+                  A Node.js/Express service on Render that pulls invoices, refunds, disputes and low-stock data
+                  from PayPal APIs into one AG Grid approval queue, with Gemini proposing an action for each item
+                  as structured JSON. Payment operations are safe to retry: idempotent request IDs prevent double
+                  refunds, the server re-prices every plan from fresh PayPal data, and shared rules cap refunds at
+                  the amount paid.
                 </p>
-                <ul class="tags"><li>React</li><li>Node.js</li><li>Express.js</li><li>Gemini API</li><li>PayPal APIs</li><li>AG Grid</li></ul>
+                <ul class="tags"><li>Node.js</li><li>Express.js</li><li>React</li><li>Gemini API</li><li>PayPal APIs</li><li>AG Grid</li><li>Render</li></ul>
               </div>
               <ul class="card__metrics">
                 <li><strong>4 PayPal APIs</strong><span>invoicing, payments, disputes, checkout</span></li>
-                <li><strong>No double refunds</strong><span>idempotent request IDs per row</span></li>
+                <li><strong>No double refunds</strong><span>idempotent request IDs, refunds capped at amount paid</span></li>
                 <li><strong>3-model fallback</strong><span>reuses cached reviews when Gemini is busy</span></li>
               </ul>
             </div>
@@ -218,11 +225,11 @@
             <h3>ProtPocket</h3>
             <p class="card__sub">Computational drug-discovery research prototype</p>
             <p>
-              A deployed tool that ranks drug-binding pockets using a Gap Score heuristic. I led the frontend
-              migration to TypeScript, built the binding-pockets panel, and fixed AutoDock Vina docking failures
-              by sanitizing PDBQT files in the Go service.
+              A tool that ranks drug-binding pockets. I fixed AutoDock Vina docking failures caused by malformed
+              PDBQT input by adding a sanitization step to the Go docking service, built the binding-pockets panel
+              (React + Go), and led the frontend migration to TypeScript.
             </p>
-            <ul class="tags"><li>TypeScript</li><li>React</li><li>Go</li><li>AlphaFold</li><li>AutoDock Vina</li><li>Mol*</li></ul>
+            <ul class="tags"><li>Go</li><li>TypeScript</li><li>React</li><li>AlphaFold</li><li>AutoDock Vina</li><li>Mol*</li></ul>
           </article>
 
           <article class="card reveal" style="--d: .2s">
@@ -261,11 +268,15 @@
             </div>
             <ul class="oss__items">
               <li>
-                <p>Added skill-origin reporting to the <code>skills list</code> CLI (GitHub-installed vs. local skills).</p>
+                <p>Replaced a runtime fetch of mutable config from <code>main</code> with a bundle pinned to an upstream commit and verifiable by SHA-256, making releases reproducible and resilient to network failure.</p>
+                <a href="https://github.com/vercel-labs/agent-skills/pull/358" target="_blank" rel="noopener">PR #358 ↗</a>
+              </li>
+              <li>
+                <p>Added skill-origin reporting to the <code>skills list</code> CLI, distinguishing GitHub-installed from local skills.</p>
                 <a href="https://github.com/vercel-labs/skills/pull/1450" target="_blank" rel="noopener">PR #1450 ↗</a>
               </li>
               <li>
-                <p>Rewrote a React performance rule as “Avoid Layout Thrashing” with read-then-write batching.</p>
+                <p>Rewrote a React performance rule as “Avoid Layout Thrashing” with read-then-write batching guidance.</p>
                 <a href="https://github.com/vercel-labs/agent-skills/pull/52" target="_blank" rel="noopener">PR #52 ↗</a>
               </li>
             </ul>
@@ -304,8 +315,8 @@
             <ol class="timeline">
               <li class="reveal">
                 <span class="timeline__date">Mar 2025 — Aug 2025</span>
-                <h4>Web Developer <span>· App Team, NIT Hamirpur</span></h4>
-                <p>Co-developed the club's website with one other member, owning most of the React frontend.</p>
+                <h4>Web Developer <span>· App Team, Technical Club, NIT Hamirpur</span></h4>
+                <p>Co-built the club website with one other member, owning most of the React frontend.</p>
               </li>
               <li class="reveal" style="--d: .1s">
                 <span class="timeline__date">Jan 2025 — Mar 2025</span>
@@ -335,6 +346,11 @@
               <li class="reveal" style="--d: .1s">
                 <span class="timeline__date">2026</span>
                 <h4>Flipkart GRiD <span>· National Semi-Finalist</span></h4>
+              </li>
+              <li class="reveal" style="--d: .2s">
+                <span class="timeline__date">Competitive programming</span>
+                <h4><a href="https://leetcode.com/u/jaryalarshita/" target="_blank" rel="noopener">LeetCode ↗</a> <span>· Contest rating 1612</span></h4>
+                <p>360+ problems solved.</p>
               </li>
             </ol>
           </div>
